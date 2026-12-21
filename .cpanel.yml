@@ -3,3 +3,5 @@ deployment:
   tasks:
     - export DEPLOYPATH=/home2/suicae30/public_html/
     - /bin/cp -R index.html img $DEPLOYPATH
+    - /bin/mkdir -p $DEPLOYPATH/link
+    - /bin/cp -R link/index.html $DEPLOYPATH/link/
