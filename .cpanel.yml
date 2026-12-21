@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home2/suicae30/public_html/
+    - /bin/cp -R index.html img $DEPLOYPATH
