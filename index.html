@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Suíça Eventos · Piracaia</title>
+<meta name="description" content="Casamentos, eventos corporativos e festas à beira da represa em Piracaia, SP.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+  /* Paleta do Manual de Identidade Visual
+     Terracota protagonista · Areia no fundo · Linho para apoio · Oliva para natureza · Madeira para textos · Represa em pequenas doses */
+  :root{
+    --terracota:#7A3B12;
+    --caramelo:#C98A55;
+    --linho:#DFD7C7;
+    --areia:#FBF6F0;
+    --oliva:#7A774A;
+    --madeira:#483F29;
+    --madeira-escuro:#2f2819;
+    --represa:#A1AFB8;
+    --muted:#8a7f6c;
+    --ease:cubic-bezier(.2,.7,.2,1);
+    --serif:"Cormorant Garamond", Georgia, serif;
+    --script:"Pinyon Script", cursive;
+    --sans:"Montserrat", system-ui, -apple-system, Segoe UI, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--sans);background:var(--areia);color:var(--madeira);line-height:1.7;overflow-x:hidden;font-weight:300}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  button{font:inherit;cursor:pointer;border:0;background:none}
+  ::selection{background:var(--caramelo);color:#fff}
+  :focus-visible{outline:2px solid var(--caramelo);outline-offset:3px}
+
+  /* Botões */
+  .btn{position:relative;display:inline-flex;align-items:center;gap:.6rem;padding:1rem 2rem;border-radius:999px;font-size:.78rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;overflow:hidden;isolation:isolate;transition:transform .5s var(--ease), box-shadow .5s var(--ease), background .4s, color .4s}
+  .btn::before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.3) 50%,transparent 70%);transform:translateX(-120%);transition:transform .9s var(--ease);z-index:-1}
+  .btn:hover::before{transform:translateX(120%)}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-terra{background:var(--terracota);color:var(--areia);box-shadow:0 14px 30px -14px rgba(122,59,18,.8)}
+  .btn-terra:hover{background:#8f4716}
+  .btn-line{border:1px solid rgba(251,246,240,.55);color:var(--areia)}
+  .btn-line:hover{background:rgba(251,246,240,.12)}
+  .btn-dark{background:var(--madeira);color:var(--areia)}
+  .btn-dark:hover{background:var(--madeira-escuro)}
+
+  /* Nav */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;padding:1.3rem 0;transition:background .5s, padding .5s, box-shadow .5s}
+  .nav.scrolled{background:rgba(72,63,41,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);padding:.7rem 0;box-shadow:0 10px 30px -18px rgba(0,0,0,.5)}
+  .nav-inner{max-width:1200px;margin:0 auto;padding:0 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}
+  .brand{display:flex;align-items:center;gap:.8rem;color:var(--areia)}
+  .brand .logo{width:58px;height:58px;border-radius:50%;overflow:hidden;background:var(--areia);box-shadow:0 6px 20px -8px rgba(0,0,0,.5);transition:transform .8s var(--ease)}
+  .brand .logo img{width:100%;height:100%;object-fit:cover;transform:scale(1.22)}
+  .brand:hover .logo{transform:rotate(-8deg) scale(1.05)}
+  .brand .name{font-family:var(--serif);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;line-height:1}
+  .brand .name small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.35em;color:var(--caramelo);font-weight:500;margin-top:.35rem}
+  .menu{display:flex;gap:2.2rem;list-style:none}
+  .menu a{position:relative;color:rgba(251,246,240,.88);font-size:.72rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;padding:.3rem 0}
+  .menu a::after{content:"";position:absolute;left:0;bottom:-3px;height:1px;width:0;background:var(--caramelo);transition:width .5s var(--ease)}
+  .menu a:hover,.menu a.active{color:#fff}
+  .menu a:hover::after,.menu a.active::after{width:100%}
+  .burger{display:none;width:44px;height:44px;position:relative;color:var(--areia)}
+  .burger span{position:absolute;left:10px;right:10px;height:1.5px;background:currentColor;transition:transform .4s var(--ease), opacity .3s}
+  .burger span:nth-child(1){top:16px}
+  .burger span:nth-child(2){top:22px}
+  .burger span:nth-child(3){top:28px}
+  .nav.open .burger span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav.open .burger span:nth-child(2){opacity:0}
+  .nav.open .burger span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+  /* Hero */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;color:var(--areia);background:var(--madeira-escuro)}
+  .hero-bg{position:absolute;inset:-8%;background:url("img/por-do-sol.jpg") center 40%/cover no-repeat;animation:kenburns 28s ease-in-out infinite alternate;will-change:transform;filter:sepia(.12) saturate(1.1) contrast(1.04)}
+  @keyframes kenburns{from{transform:scale(1.03)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+  .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,rgba(47,40,25,.1),rgba(47,40,25,.7) 80%),linear-gradient(180deg,rgba(47,40,25,.35),rgba(47,40,25,.5) 60%,rgba(47,40,25,.95))}
+  #dust{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+  .hero-content{position:relative;z-index:2;text-align:center;max-width:960px;padding:8rem 1.5rem 6rem;transform:translateY(var(--hy,0px))}
+  .eyebrow{display:inline-flex;align-items:center;gap:1rem;font-size:.66rem;letter-spacing:.42em;text-transform:uppercase;color:var(--caramelo);font-weight:500;margin-bottom:2rem;opacity:0;animation:fade 1.2s ease .2s forwards}
+  .eyebrow::before,.eyebrow::after{content:"";width:40px;height:1px;background:var(--caramelo);transform:scaleX(0);animation:line 1.2s var(--ease) .6s forwards}
+  @keyframes line{to{transform:scaleX(1)}}
+  .hero h1{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(2.4rem,6.6vw,5.4rem);line-height:1.05;letter-spacing:.06em;text-shadow:0 6px 40px rgba(0,0,0,.3)}
+  .hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em}
+  .hero h1 .line > span{display:inline-block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
+  .hero h1 .line:nth-child(2) > span{animation-delay:.12s}
+  .hero h1 .line:nth-child(3) > span{animation-delay:.24s}
+  .hero h1 .script{font-family:var(--script);text-transform:none;font-size:1.25em;letter-spacing:0;color:var(--caramelo);line-height:1}
+  @keyframes rise{to{transform:none}}
+  .hero p.lead{margin:2rem auto 2.8rem;max-width:560px;font-size:clamp(.95rem,1.4vw,1.05rem);color:rgba(251,246,240,.9);opacity:0;animation:fade 1.4s ease .9s forwards}
+  @keyframes fade{to{opacity:1}}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;opacity:0;animation:fade 1.4s ease 1.2s forwards}
+  .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.6rem;font-size:.6rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(251,246,240,.7)}
+  .scroll-hint i{width:1px;height:56px;background:linear-gradient(var(--caramelo),transparent);position:relative;overflow:hidden}
+  .scroll-hint i::after{content:"";position:absolute;inset:0;background:var(--areia);animation:drip 2.2s var(--ease) infinite}
+  @keyframes drip{0%{transform:translateY(-100%)}100%{transform:translateY(100%)}}
+
+  /* Faixa de amenidades */
+  .strip{background:var(--terracota);color:var(--areia);overflow:hidden}
+  .marquee{display:flex;gap:2.6rem;width:max-content;padding:1.15rem 0;animation:marq 40s linear infinite;font-family:var(--serif);font-size:1.25rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap}
+  .marquee span{display:inline-flex;align-items:center;gap:2.6rem}
+  .marquee span::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--caramelo)}
+  @keyframes marq{to{transform:translateX(-50%)}}
+
+  /* Seções */
+  section{position:relative;padding:7rem 0}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+  .kicker{display:block;font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--terracota);font-weight:600;margin-bottom:1.1rem}
+  h2{font-family:var(--serif);font-weight:400;text-transform:uppercase;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.1;letter-spacing:.07em;color:var(--madeira)}
+  h2 .script{font-family:var(--script);text-transform:none;letter-spacing:0;color:var(--terracota);font-size:1.15em}
+  .section-head{max-width:700px;margin-bottom:3.8rem}
+  .section-head p{margin-top:1.2rem;color:#6b604e;font-size:1rem}
+  .section-head.center{margin-left:auto;margin-right:auto;text-align:center}
+
+  /* Revelar ao rolar. Conteúdo visível por padrão; a entrada acompanha a rolagem onde houver suporte */
+  @keyframes revealIn{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+  @supports (animation-timeline: view()){
+    .reveal{animation:revealIn linear both;animation-timeline:view();animation-range:entry 0% cover 28%}
+    .reveal.d1{animation-range:entry 4% cover 32%}
+    .reveal.d2{animation-range:entry 8% cover 36%}
+    .reveal.d3{animation-range:entry 12% cover 40%}
+  }
+
+  /* Arco: a forma que aparece na marca, na porta e nos cards */
+
+  /* Serviços */
+  #services{background:var(--areia)}
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  .card{position:relative;background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 1px 0 rgba(72,63,41,.06),0 24px 50px -34px rgba(72,63,41,.5);cursor:pointer;transform-style:preserve-3d;transition:transform .7s var(--ease), box-shadow .7s var(--ease);will-change:transform}
+  .card:hover{box-shadow:0 40px 70px -36px rgba(72,63,41,.6)}
+  .card .media{position:relative;aspect-ratio:4/5;overflow:hidden;border-radius:inherit;margin:14px 14px 0;border-radius:16px}
+  .card .media img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease), filter .9s}
+  .card:hover .media img{transform:scale(1.07)}
+  .card .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(47,40,25,.8))}
+  .card .info{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;padding:1.6rem 1.6rem 1.7rem;color:var(--areia)}
+  .card .tag{display:inline-block;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--caramelo);font-weight:600;margin-bottom:.5rem}
+  .card h3{font-family:var(--serif);font-weight:400;text-transform:uppercase;letter-spacing:.08em;font-size:1.9rem;line-height:1.05}
+  .card h3 span{font-family:var(--script);text-transform:none;letter-spacing:0;color:var(--caramelo);font-size:1.2em}
+  .card .more{max-height:0;opacity:0;overflow:hidden;transition:max-height .8s var(--ease), opacity .6s, margin .6s}
+  .card .more p{font-size:.88rem;color:rgba(251,246,240,.9);line-height:1.7}
+  .card:hover .more,.card.open .more{max-height:220px;opacity:1;margin-top:.8rem}
+  .card .toggle{margin-top:1rem;display:inline-flex;align-items:center;gap:.6rem;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--areia)}
+  .card .toggle b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1px solid var(--caramelo);transition:transform .6s var(--ease)}
+  .card.open .toggle b{transform:rotate(45deg)}
+  .glare{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.2),transparent 40%);opacity:0;transition:opacity .4s;z-index:3}
+  .card:hover .glare{opacity:1}
+
+  /* Oferta: ícones da marca */
+  #oferta{background:var(--linho);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cpath d='M12 60V40a12 12 0 0 1 24 0v20' fill='none' stroke='%23C98A55' stroke-opacity='.16' stroke-width='1.2'/%3E%3C/svg%3E")}
+  .offers{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+  .offer{padding:2.6rem 1.6rem 2.2rem;text-align:center;background:var(--areia);border-radius:22px;transition:transform .6s var(--ease), background .5s, color .5s}
+  .offer:hover{transform:translateY(-8px);background:var(--terracota);color:var(--areia)}
+  .offer .ic{width:64px;height:64px;margin:0 auto 1.4rem;color:var(--terracota);transition:transform .8s var(--ease), color .5s}
+  .offer:hover .ic{transform:translateY(-4px) rotate(-6deg);color:var(--caramelo)}
+  .offer svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+  .offer h4{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:1.25rem;margin-bottom:.6rem}
+  .offer p{font-size:.84rem;color:#6b604e;transition:color .5s}
+  .offer:hover p{color:rgba(251,246,240,.88)}
+
+  /* Sobre */
+  #sobre{background:var(--areia);overflow:hidden}
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+  .frame{position:relative;isolation:isolate}
+  .frame .img{border-radius:26px;overflow:hidden;aspect-ratio:3/4;box-shadow:0 40px 80px -40px rgba(72,63,41,.7);transition:transform .8s var(--ease)}
+  .frame img{width:100%;height:100%;object-fit:cover;transform:scale(1.1);transition:transform 1.8s var(--ease), filter 1s;filter:sepia(.1) saturate(1.05)}
+  .frame.in img,.frame:hover img{transform:scale(1)}
+  .frame:hover img{filter:sepia(0) saturate(1.1)}
+  .frame .badge{display:none;position:absolute;right:-26px;bottom:44px;z-index:3;width:156px;height:156px;border-radius:50%;background:var(--terracota);display:grid;place-items:center;box-shadow:0 20px 40px -18px rgba(0,0,0,.5)}
+  .frame .badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 24s linear infinite}
+  .frame .badge .se{font-family:var(--script);font-size:3.4rem;color:var(--areia);line-height:1;transform:translateY(4px)}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .about-text h2{margin-bottom:1.6rem}
+  .about-text p{color:#6b604e;margin-bottom:1rem;font-size:.98rem}
+  .triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2.6rem 0}
+  .triptych div{background:var(--linho);border-radius:18px;padding:2.2rem 1rem 1.4rem;text-align:center}
+  .triptych b{display:block;font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.1em;font-size:1rem;color:var(--terracota);margin-bottom:.5rem}
+  .triptych p{font-size:.74rem;line-height:1.55;color:#6b604e}
+  .triptych div{transition:transform .6s var(--ease), background .5s}
+  .triptych div:hover{transform:translateY(-6px);background:var(--represa)}
+  .triptych div:hover b{color:var(--madeira-escuro)}
+  .triptych div:hover p{color:var(--madeira-escuro)}
+
+  /* Por que escolher (Oliva) */
+  #porque{background:var(--oliva);color:var(--areia)}
+  #porque h2{color:var(--areia)}
+  #porque h2 .script{color:var(--linho)}
+  #porque .kicker{color:var(--linho)}
+  #porque .section-head p{color:rgba(251,246,240,.82)}
+  .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+  .pillar{position:relative;padding:3rem 2.2rem;border-radius:22px;border:1px solid rgba(223,215,199,.35);background:rgba(255,255,255,.04);overflow:hidden;transition:border-color .5s, transform .6s var(--ease), background .5s}
+  .pillar:hover{border-color:var(--linho);transform:translateY(-6px);background:rgba(255,255,255,.09)}
+  .pillar .num{font-family:var(--script);font-size:3.6rem;line-height:1;color:var(--linho);margin-bottom:.6rem}
+  .pillar h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:1.55rem;margin-bottom:.8rem}
+  .pillar p{color:rgba(251,246,240,.85);font-size:.92rem}
+
+  /* Vídeo */
+  #video{background:var(--areia)}
+  .video{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:16/9;background:var(--madeira-escuro);box-shadow:0 40px 80px -40px rgba(72,63,41,.7)}
+  .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-cover{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(rgba(47,40,25,.25),rgba(47,40,25,.6)),url("img/sede.jpg") center 35%/cover;cursor:pointer;transition:opacity .6s}
+  .video-cover .play{width:96px;height:96px;border-radius:50%;background:rgba(251,246,240,.94);display:grid;place-items:center;color:var(--terracota);animation:pulse 2.4s infinite;transition:transform .6s var(--ease)}
+  .video-cover .play svg{width:28px;height:28px;margin-left:5px}
+  .video-cover span{position:absolute;left:2.2rem;bottom:1.8rem;color:var(--areia);font-family:var(--script);font-size:2.2rem}
+  .video-cover:hover .play{transform:scale(1.08)}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(251,246,240,.5)}70%{box-shadow:0 0 0 30px rgba(251,246,240,0)}100%{box-shadow:0 0 0 0 rgba(251,246,240,0)}}
+  .video.playing .video-cover{opacity:0;pointer-events:none}
+
+  /* Contato */
+  #contato{background:var(--linho)}
+  .contact{display:grid;grid-template-columns:1fr 1.1fr;gap:4rem;align-items:start}
+  .contact-card{position:relative;border-radius:26px;padding:3rem;color:var(--areia);background:var(--terracota);overflow:hidden;isolation:isolate}
+  .contact-card::before{content:"";position:absolute;inset:-40%;z-index:-1;background:conic-gradient(from 0deg,transparent,rgba(201,138,85,.35),transparent 30%);animation:orbit 16s linear infinite}
+  @keyframes orbit{to{transform:rotate(360deg)}}
+  .contact-card h2{color:var(--areia);margin-bottom:1rem}
+  .contact-card h2 .script{color:var(--linho)}
+  .contact-card p{color:rgba(251,246,240,.85);margin-bottom:2rem;font-size:.95rem}
+  .info-row{display:flex;gap:1rem;align-items:center;padding:1rem 0;border-top:1px solid rgba(251,246,240,.18)}
+  .info-row:last-of-type{border-bottom:1px solid rgba(251,246,240,.18)}
+  .info-row small{display:block;font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--linho)}
+  .info-row a,.info-row strong{font-weight:500;color:var(--areia);font-size:.98rem}
+  .info-row a:hover{color:var(--linho)}
+  .info-row .ico{width:44px;height:44px;border-radius:50%;background:rgba(251,246,240,.12);display:grid;place-items:center;flex:none}
+  .info-row .ico svg{width:20px;height:20px;fill:none;stroke:var(--linho);stroke-width:1.5}
+  form.quote{background:var(--areia);border-radius:26px;padding:2.6rem;box-shadow:0 30px 60px -40px rgba(72,63,41,.5);display:grid;gap:1.1rem}
+  form.quote h3{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.08em;font-size:1.7rem;color:var(--madeira)}
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+  .field{position:relative}
+  .field.full{grid-column:1/-1}
+  .field input,.field select,.field textarea{width:100%;padding:1.3rem 1rem .6rem;border:1px solid var(--linho);border-radius:14px;background:#fff;font:inherit;font-size:.92rem;color:var(--madeira);outline:none;transition:border-color .3s, box-shadow .3s;appearance:none}
+  .field textarea{resize:vertical;min-height:110px}
+  .field label{position:absolute;left:1rem;top:1.05rem;font-size:.86rem;color:var(--muted);pointer-events:none;transition:all .25s var(--ease)}
+  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--caramelo);box-shadow:0 0 0 4px rgba(201,138,85,.18)}
+  .field input:focus + label,.field input:not(:placeholder-shown) + label,
+  .field textarea:focus + label,.field textarea:not(:placeholder-shown) + label,
+  .field select:focus + label,.field select:valid + label{top:.35rem;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota)}
+  .field.select::after{content:"";position:absolute;right:1.1rem;top:50%;width:7px;height:7px;border-right:1.5px solid var(--muted);border-bottom:1.5px solid var(--muted);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+  form.quote .btn{justify-content:center;width:100%}
+  .hint{font-size:.74rem;color:var(--muted);text-align:center}
+
+  /* CTA final (Oliva, com o logo) */
+  .final{position:relative;padding:9rem 0;text-align:center;color:var(--areia);overflow:hidden;background:var(--oliva)}
+  .final::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpath d='M60 0v120M0 60h120' stroke='%23DFD7C7' stroke-opacity='.06' stroke-width='1'/%3E%3C/svg%3E")}
+  .final .wrap{position:relative;z-index:2}
+  .final .seal{width:150px;height:150px;margin:0 auto 2.4rem;border-radius:50%;overflow:hidden;background:var(--areia);box-shadow:0 0 0 10px rgba(251,246,240,.12),0 20px 40px -18px rgba(0,0,0,.4);transition:transform 1.2s var(--ease)}
+  .final .seal img{width:100%;height:100%;object-fit:cover;transform:scale(1.22)}
+  .final .seal:hover{transform:rotate(360deg)}
+  .final h2{color:var(--areia);max-width:860px;margin:0 auto 2.2rem}
+  .final h2 .script{color:var(--linho)}
+  .final p.note{font-family:var(--script);font-size:1.7rem;color:var(--linho);margin-bottom:2rem}
+
+  /* Rodapé */
+  footer{background:var(--madeira);color:rgba(251,246,240,.7);padding:2.6rem 0;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase}
+  footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;align-items:center}
+  footer strong{color:var(--areia);font-family:var(--serif);font-size:1.15rem;font-weight:500;letter-spacing:.14em}
+  footer .sig{font-family:var(--script);text-transform:none;letter-spacing:0;font-size:1.4rem;color:var(--caramelo)}
+
+  /* WhatsApp flutuante */
+  .wa{position:fixed;right:22px;bottom:22px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(37,211,102,.6);transition:transform .4s var(--ease)}
+  .wa:hover{transform:scale(1.1) rotate(-6deg)}
+  .wa::before{content:"";position:absolute;inset:0;border-radius:50%;background:#25d366;z-index:-1;animation:ping 2.4s infinite}
+  @keyframes ping{0%{transform:scale(1);opacity:.6}100%{transform:scale(1.6);opacity:0}}
+  .wa svg{width:30px;height:30px}
+  .wa .tip{position:absolute;right:76px;white-space:nowrap;background:var(--madeira);color:var(--areia);font-size:.72rem;letter-spacing:.1em;padding:.5rem .9rem;border-radius:10px;opacity:0;transform:translateX(10px);transition:all .4s var(--ease);pointer-events:none}
+  .wa:hover .tip{opacity:1;transform:none}
+
+  /* Progresso */
+  .progress{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--caramelo),var(--terracota));z-index:70}
+
+  /* Responsivo */
+  @media (max-width:1000px){
+    .services{grid-template-columns:1fr 1fr}
+    .offers{grid-template-columns:1fr 1fr}
+    .about,.contact{grid-template-columns:1fr;gap:3.5rem}
+    .pillars{grid-template-columns:1fr}
+    .menu a{font-size:.66rem}
+    .menu{gap:1.5rem}
+  }
+  @media (max-width:820px){
+    .menu{position:fixed;inset:0;background:rgba(47,40,25,.97);flex-direction:column;justify-content:center;align-items:center;gap:2.2rem;opacity:0;pointer-events:none;transition:opacity .5s}
+    .menu a{font-family:var(--serif);font-size:1.6rem;letter-spacing:.14em}
+    .nav.open .menu{opacity:1;pointer-events:auto}
+    .burger{display:block;z-index:61}
+    .services{grid-template-columns:1fr}
+    .frame .badge{right:-6px;width:124px;height:124px}
+    .frame .badge .se{font-size:2.6rem}
+  }
+  @media (max-width:560px){
+    section{padding:5rem 0}
+    .offers,.fields,.triptych{grid-template-columns:1fr}
+    form.quote,.contact-card{padding:2rem 1.5rem}
+    .hero-cta .btn{width:100%;justify-content:center}
+    .wa .tip{display:none}
+    .brand .name{font-size:1rem}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a href="#inicio" class="brand" aria-label="Suíça Eventos, início">
+      <div class="logo"><img src="img/logo.jpg" alt=""></div>
+      <div class="name">Suíça<small>Eventos · Piracaia</small></div>
+    </a>
+    <ul class="menu" id="menu">
+      <li><a href="#inicio" class="active">Início</a></li>
+      <li><a href="#services">Serviços</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#porque">Por que nós</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="inicio" style="padding:0">
+  <div class="hero-bg" id="heroBg"></div>
+  <canvas id="dust" aria-hidden="true"></canvas>
+  <div class="hero-content" id="heroContent">
+    <span class="eyebrow">Piracaia · São Paulo</span>
+    <h1>
+      <span class="line"><span>Sua história,</span></span>
+      <span class="line"><span><span class="script">à beira</span></span></span>
+      <span class="line"><span>da represa.</span></span>
+    </h1>
+    <p class="lead">Casamentos, festas e encontros em um salão de linhas modernas, cercado por árvores e pela água.</p>
+    <div class="hero-cta">
+      <a href="#contato" class="btn btn-terra">Solicitar orçamento</a>
+      <a href="#services" class="btn btn-line">Conhecer os serviços</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Role</span><i></i></div>
+</section>
+
+<!-- FAIXA -->
+<div class="strip" aria-hidden="true">
+  <div class="marquee">
+    <span>Casamentos</span><span>Eventos corporativos</span><span>Festas e celebrações</span><span>Vista para a represa</span><span>Área gourmet</span><span>Piscina</span><span>Spa</span><span>Área infantil</span>
+    <span>Casamentos</span><span>Eventos corporativos</span><span>Festas e celebrações</span><span>Vista para a represa</span><span>Área gourmet</span><span>Piscina</span><span>Spa</span><span>Área infantil</span>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Serviços</span>
+      <h2>Eventos para <span class="script">cada ocasião</span></h2>
+      <p>Toque ou passe o mouse sobre um card para conhecer.</p>
+    </div>
+
+    <div class="services">
+      <article class="card reveal" data-tilt>
+        <div class="media"><img src="img/sede.jpg" alt="Fachada do salão com telhado de telhas e palmeiras" loading="lazy"></div>
+        <div class="glare"></div>
+        <div class="info">
+          <span class="tag">Romântico</span>
+          <h3>Casamentos</h3>
+          <div class="more"><p>Cerimônia e recepção com a represa como cenário, para receber cada convidado com conforto e cuidado.</p></div>
+          <span class="toggle">Ver detalhes <b>+</b></span>
+        </div>
+      </article>
+
+      <article class="card reveal d1" data-tilt>
+        <div class="media"><img src="img/deck-represa.jpg" alt="Deck de madeira com toldo à beira da represa" loading="lazy" style="object-position:center 55%"></div>
+        <div class="glare"></div>
+        <div class="info">
+          <span class="tag">Corporativo</span>
+          <h3>Eventos <span>empresariais</span></h3>
+          <div class="more"><p>Encontros e confraternizações afastados da rotina da cidade, com estrutura completa e acesso facilitado.</p></div>
+          <span class="toggle">Ver detalhes <b>+</b></span>
+        </div>
+      </article>
+
+      <article class="card reveal d2" data-tilt>
+        <div class="media"><img src="img/sede.jpg" alt="Área externa com gramado e árvores" loading="lazy" style="object-position:center 80%"></div>
+        <div class="glare"></div>
+        <div class="info">
+          <span class="tag">Celebração</span>
+          <h3>Festas</h3>
+          <div class="more"><p>Aniversários, formaturas e reuniões de família, com área gourmet, piscina, spa e espaço infantil.</p></div>
+          <span class="toggle">Ver detalhes <b>+</b></span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- OFERTA -->
+<section id="oferta">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">O espaço</span>
+      <h2>Tudo o que seu evento <span class="script">precisa</span></h2>
+    </div>
+    <div class="offers">
+      <div class="offer reveal">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M8 56h48"/><path d="M14 56V30a18 18 0 0 1 36 0v26"/><path d="M26 56V42h12v14"/><path d="M32 12v-4"/></svg></div>
+        <h4>Localização</h4>
+        <p>Acesso asfaltado e vista para a represa.</p>
+      </div>
+      <div class="offer reveal d1">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M22 10v14a10 10 0 0 0 20 0V10"/><path d="M32 34v20"/><path d="M24 54h16"/><path d="M48 10v44"/></svg></div>
+        <h4>Gastronomia</h4>
+        <p>Área gourmet e espaço para celebrar à mesa.</p>
+      </div>
+      <div class="offer reveal d2">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M32 52c-6-10-14-14-14-26a14 14 0 0 1 28 0c0 12-8 16-14 26z"/><path d="M32 52V20"/><path d="M32 34c-6-2-8-6-8-10"/><path d="M32 30c6-2 8-6 8-10"/></svg></div>
+        <h4>Natureza</h4>
+        <p>Silêncio, ar puro e um pôr do sol de cartão-postal.</p>
+      </div>
+      <div class="offer reveal d3">
+        <div class="ic"><svg viewBox="0 0 64 64"><path d="M6 30c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4"/><path d="M6 42c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4"/><path d="M6 54c5 0 5-4 10-4s5 4 10 4 5-4 10-4 5 4 10 4 5-4 10-4"/></svg></div>
+        <h4>Represa</h4>
+        <p>A água como pano de fundo em cada momento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="wrap about">
+    <div class="frame reveal" id="frame">
+      <div class="img"><img src="img/por-do-sol.jpg" alt="Nascer do sol sobre a represa"></div>
+      <div class="badge" aria-hidden="true">
+        <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0"/></defs><text font-family="Montserrat" font-size="11.5" letter-spacing="4.2" fill="#F3EDE3"><textPath href="#circ">SUÍÇA EVENTOS · PIRACAIA · SP ·</textPath></text></svg>
+        <span class="se">SE</span>
+      </div>
+    </div>
+    <div class="about-text reveal d1">
+      <span class="kicker">Conheça o Suíça Eventos</span>
+      <h2>Um refúgio à beira da <span class="script">represa</span></h2>
+      <p>A Suíça Eventos é um espaço para celebrações em Piracaia, à beira da represa. Um salão de linhas modernas, com grandes janelas, cercado por árvores e pela água, pensado para casamentos, festas e encontros que pedem natureza e cuidado em cada detalhe.</p>
+      <div class="triptych">
+        <div><b>Propósito</b><p>Transformar datas importantes em memórias vívidas em meio à natureza.</p></div>
+        <div><b>Para quem</b><p>Casais, famílias e empresas que buscam um cenário acolhedor.</p></div>
+        <div><b>Diferencial</b><p>A represa como pano de fundo e uma equipe que recebe como anfitriã.</p></div>
+      </div>
+      <a href="#contato" class="btn btn-dark">Vamos conversar</a>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE NÓS -->
+<section id="porque">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="kicker">Por que escolher</span>
+      <h2>Um espaço que <span class="script">faz diferença</span></h2>
+    </div>
+    <div class="pillars">
+      <div class="pillar reveal">
+        <div class="num">i.</div>
+        <h3>Cenário especial</h3>
+        <p>O salão envidraçado, o céu aberto e o verde ao redor criam um fundo natural para qualquer celebração.</p>
+      </div>
+      <div class="pillar reveal d1">
+        <div class="num">ii.</div>
+        <h3>Estrutura e conforto</h3>
+        <p>Espaços organizados para receber bem os convidados, do jantar à pista de dança.</p>
+      </div>
+      <div class="pillar reveal d2">
+        <div class="num">iii.</div>
+        <h3>Fácil acesso</h3>
+        <p>Chegada tranquila pela estrada que liga Piracaia a Joanópolis.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VÍDEO -->
+<section id="video">
+  <div class="wrap">
+    <div class="section-head center reveal">
+      <span class="kicker">Em movimento</span>
+      <h2>Veja o espaço <span class="script">de perto</span></h2>
+    </div>
+    <div class="video reveal" id="video-box">
+      <div class="video-cover" id="videoCover" role="button" tabindex="0" aria-label="Reproduzir vídeo">
+        <div class="play"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+        <span>Conheça por dentro</span>
+      </div>
+      <iframe id="ytFrame" data-src="https://www.youtube.com/embed/JRVD-pndqY0?autoplay=1&rel=0" title="Vídeo do Suíça Eventos" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="wrap contact">
+    <div class="contact-card reveal">
+      <h2>Vamos realizar seu <span class="script">próximo evento?</span></h2>
+      <p>Conte um pouco sobre a sua ideia e receba o orçamento pelo WhatsApp ou e-mail.</p>
+      <div class="info-row">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/></svg></div>
+        <div><small>WhatsApp</small><a href="https://wa.me/5511969243315" target="_blank" rel="noopener">(11) 96924-3315</a></div>
+      </div>
+      <div class="info-row">
+        <div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div>
+        <div><small>E-mail</small><a href="mailto:suicaeventos@gmail.com">suicaeventos@gmail.com</a></div>
+      </div>
+      <div class="info-row">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div>
+        <div><small>Localização</small><strong>Piracaia · SP</strong></div>
+      </div>
+    </div>
+
+    <form class="quote reveal d1" id="quote" novalidate>
+      <h3>Solicite seu orçamento</h3>
+      <div class="fields">
+        <div class="field">
+          <input id="nome" name="nome" placeholder=" " required>
+          <label for="nome">Seu nome</label>
+        </div>
+        <div class="field">
+          <input id="tel" name="tel" placeholder=" " type="tel">
+          <label for="tel">Telefone</label>
+        </div>
+        <div class="field select">
+          <select id="tipo" name="tipo" required>
+            <option value="" disabled selected hidden></option>
+            <option>Casamento</option>
+            <option>Evento corporativo</option>
+            <option>Festa / celebração</option>
+            <option>Outro</option>
+          </select>
+          <label for="tipo">Tipo de evento</label>
+        </div>
+        <div class="field">
+          <input id="data" name="data" placeholder=" " type="text" onfocus="this.type='date'" onblur="if(!this.value)this.type='text'">
+          <label for="data">Data prevista</label>
+        </div>
+        <div class="field full">
+          <textarea id="msg" name="msg" placeholder=" "></textarea>
+          <label for="msg">Conte um pouco sobre o evento</label>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-terra">Enviar pelo WhatsApp</button>
+      <p class="hint">Sua mensagem abre no WhatsApp, pronta para enviar.</p>
+    </form>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="final" id="final">
+  <div class="wrap">
+    <div class="seal reveal"><img src="img/logo.jpg" alt="Logo Suíça Eventos"></div>
+    <h2 class="reveal">Que cada celebração aqui <span class="script">comece pela marca</span></h2>
+    <p class="note reveal d1">Obrigada por nos conhecer.</p>
+    <div class="reveal d2" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+      <a href="#contato" class="btn btn-terra">Fale conosco</a>
+      <a href="https://wa.me/5511969243315" target="_blank" rel="noopener" class="btn btn-line">Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><strong>Suíça Eventos</strong><br>Piracaia · São Paulo</div>
+    <div class="sig">Natureza · Celebração</div>
+    <div>© 2026 Suíça Eventos · suicaeventos@gmail.com</div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/5511969243315" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <span class="tip">Fale com a gente</span>
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5zM12 20.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-2.8.7.8-2.7-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.2.1-.2 0-.3 0-.5l-.7-1.8c-.2-.4-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1.1 2.7.1.2 1.8 2.8 4.4 3.9 2.6 1 2.6.7 3 .7s1.4-.6 1.6-1.1c.2-.6.2-1.1.1-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const canHover = matchMedia('(hover:hover)').matches;
+
+  /* Nav */
+  const nav = document.getElementById('nav');
+  document.getElementById('burger').addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  /* Progresso, sombra da nav e parallax */
+  const progress = document.getElementById('progress');
+  const heroBg = document.getElementById('heroBg');
+  const heroContent = document.getElementById('heroContent');
+  let ticking = false;
+  function onScroll(){
+    const y = scrollY;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${h > 0 ? y / h : 0})`;
+    nav.classList.toggle('scrolled', y > 40);
+    if(!reduce){
+      heroBg.style.transform = `translate3d(0,${y * .22}px,0)`;
+      heroContent.style.setProperty('--hy', `${y * .16}px`);
+    }
+    ticking = false;
+  }
+  addEventListener('scroll', () => { if(!ticking){ requestAnimationFrame(onScroll); ticking = true; } }, {passive:true});
+  onScroll();
+
+  /* Link ativo */
+  const links = [...document.querySelectorAll('.menu a')];
+  const navIO = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting) links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  ['inicio','services','sobre','porque','contato'].forEach(id => { const s = document.getElementById(id); if(s) navIO.observe(s); });
+
+  /* Marca o quadro "sobre" como visível para a animação de imagem */
+  const revealIO = new IntersectionObserver((entries, obs) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  }, { threshold: .15 });
+  document.querySelectorAll('#frame').forEach(el => revealIO.observe(el));
+
+  /* Cards: inclinação 3D que segue o mouse */
+  if(!reduce && canHover){
+    document.querySelectorAll('[data-tilt]').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const r = card.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width;
+        const y = (e.clientY - r.top) / r.height;
+        card.style.transform = `perspective(900px) rotateX(${(.5 - y) * 7}deg) rotateY(${(x - .5) * 9}deg) translateY(-6px)`;
+        card.style.setProperty('--gx', x * 100 + '%');
+        card.style.setProperty('--gy', y * 100 + '%');
+      });
+      card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+    });
+    frame_tilt();
+  }
+  function frame_tilt(){
+    const frame = document.getElementById('frame');
+    frame.addEventListener('mousemove', e => {
+      const r = frame.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5;
+      const y = (e.clientY - r.top) / r.height - .5;
+      frame.querySelector('.img').style.transform = `perspective(1000px) rotateY(${x*6}deg) rotateX(${-y*6}deg)`;
+    });
+    frame.addEventListener('mouseleave', () => frame.querySelector('.img').style.transform = '');
+  }
+
+  /* Cards: expandir detalhes */
+  document.querySelectorAll('.card').forEach(card => card.addEventListener('click', () => card.classList.toggle('open')));
+
+  /* Vídeo: carrega o YouTube só ao clicar */
+  const cover = document.getElementById('videoCover');
+  const box = document.getElementById('video-box');
+  const yt = document.getElementById('ytFrame');
+  function playVideo(){ yt.src = yt.dataset.src; box.classList.add('playing'); }
+  cover.addEventListener('click', playVideo);
+  cover.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); playVideo(); } });
+
+  /* Formulário: monta a mensagem e abre o WhatsApp */
+  const form = document.getElementById('quote');
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const nome = form.nome.value.trim();
+    const tipo = form.tipo.value;
+    if(!nome || !tipo){
+      const target = !nome ? form.nome : form.tipo;
+      target.focus();
+      target.style.borderColor = 'var(--terracota)';
+      setTimeout(() => target.style.borderColor = '', 1600);
+      return;
+    }
+    const texto = [
+      `Olá! Meu nome é ${nome}.`,
+      `Gostaria de um orçamento para: ${tipo}.`,
+      form.data.value ? `Data prevista: ${form.data.value}.` : '',
+      form.msg.value.trim() ? `Sobre o evento: ${form.msg.value.trim()}` : '',
+      form.tel.value.trim() ? `Meu contato: ${form.tel.value.trim()}` : ''
+    ].filter(Boolean).join(' ');
+    window.open('https://wa.me/5511969243315?text=' + encodeURIComponent(texto), '_blank', 'noopener');
+  });
+
+  /* Partículas douradas no hero */
+  const cv = document.getElementById('dust');
+  if(cv && !reduce){
+    const ctx = cv.getContext('2d');
+    let dots = [];
+    function size(){
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      cv.width = cv.offsetWidth * dpr;
+      cv.height = cv.offsetHeight * dpr;
+      ctx.setTransform(dpr,0,0,dpr,0,0);
+      const n = Math.min(60, Math.floor(cv.offsetWidth / 20));
+      dots = Array.from({length:n}, () => ({
+        x: Math.random()*cv.offsetWidth, y: Math.random()*cv.offsetHeight,
+        r: Math.random()*1.6+.4, vy: -(Math.random()*.22+.05), vx: (Math.random()-.5)*.12,
+        a: Math.random()*.6+.2, t: Math.random()*Math.PI*2
+      }));
+    }
+    function draw(){
+      ctx.clearRect(0,0,cv.offsetWidth,cv.offsetHeight);
+      for(const d of dots){
+        d.t += .01; d.x += d.vx + Math.sin(d.t)*.1; d.y += d.vy;
+        if(d.y < -10){ d.y = cv.offsetHeight + 10; d.x = Math.random()*cv.offsetWidth; }
+        const tw = d.a * (.6 + .4*Math.sin(d.t*3));
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(224,176,127,${tw})`;
+        ctx.shadowColor = 'rgba(224,176,127,.8)'; ctx.shadowBlur = 8;
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI*2); ctx.fill();
+      }
+      requestAnimationFrame(draw);
+    }
+    size(); draw();
+    addEventListener('resize', size);
+  }
+})();
+</script>
+</body>
+</html>
